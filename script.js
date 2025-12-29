@@ -31,17 +31,18 @@ function playRound(humanChoice, computerChoice) {
     }
 }
 
-function playGame() {
+const resultDiv = document.getElementById('result');
 
-    for (let round = 0; round < 5; round++) {
-        const humanChoice = getHumanChoice();
-        const computerChoice = getComputerChoice();
-        const result = playRound(humanChoice, computerChoice);
-        console.log(result);
-        console.log(`Score - You: ${humanScore}, Computer: ${computerScore}`);
-    }
-    console.log(`Final Score - You: ${humanScore}, Computer: ${computerScore}`);
+function updateResult(humanChoice, computerChoice) {
+    const result = playRound(humanChoice, computerChoice);
+    resultDiv.textContent = result + ` Score - You: ${humanScore}, Computer: ${computerScore}`;
 }
 
-playGame();
-
+const buttons = document.querySelectorAll('button');
+buttons.forEach(button => {
+    button.addEventListener('click', () => {
+        const humanChoice = button.id;
+        const computerChoice = getComputerChoice();
+        updateResult(humanChoice, computerChoice);
+    });
+})
